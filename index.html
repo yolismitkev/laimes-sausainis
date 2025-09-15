@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+  <meta charset="UTF-8">
+  <title>Bernardo Laimes Sausainis</title>
+  <style>
+    body { 
+      font-family: Arial, sans-serif; 
+      text-align: center; 
+      padding: 50px; 
+      background: #fff8e7;
+    }
+    h1 {
+      font-size: 2em;
+      margin-bottom: 20px;
+    }
+    button.cookie {
+      font-size: 80px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    button.cookie:hover {
+      transform: scale(1.2);
+    }
+    .fortune {
+      margin-top: 30px; 
+      font-size: 22px; 
+      font-style: italic; 
+      color: #444; 
+    }
+  </style>
+</head>
+<body>
+  <h1>🥠 Bernardo Gimtadienio Laimės Sausainis</h1>
+  <p>Paspausk sausainį ir sužinok savo fortūną 👇</p>
+  
+  <button class="cookie" onclick="openCookie()">🥠</button>
+  
+  <div id="fortune" class="fortune"></div>
+
+	<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <script>
+    const fortunes = [
+      "Tėvystės algoritmas atliktas tobulai: tavo vaikai treniruojasi pagal pavyzdį, o ne pagal klaidas.",
+      "Kai pasaulis ieško superherojų, jie randa tave — geriausią tėtį su +∞ kantrybės moduliu.",
+      "Tavo paletės — tvirtesnės nei bet kuri rinkos prognozė, o verslo modelis neturi jokių nuostolių funkcijų.",
+      "Kai kiti mato tik lentas, tu matai logistikos simfoniją. Paletė po paletės — tu statai imperiją.",
+      "Tavo žingsniai optimizuoti kaip geriausias algoritmas: be klaidų, be pertraukų, tik greitis ir ištvermė.",
+      "Pusmaratonis baigėsi, bet tavo rekordai dar tik pradeda bėgti.",
+      "Tavo portfelis subalansuotas geriau nei bet kuris neuroninis tinklas: rizika sumažinta, pelnas padidintas.",
+      "Kai kiti prekiauja emocijomis, tu prekiauji tikslumu. Rezultatas: rinka sveikina savo valdovą.",
+      "Tavo vaikai žino: tėtis = debug‘intas gyvenimo kodas, be klaidų ir su begaline meile.",
+      "Net paprasčiausia medinė lenta tavo rankose tampa aukso standartu logistikos pasaulyje.",
+      "Tavo paletės keliauja toliau nei lėktuvai — ir visada atneša pelną atgal.",
+      "Kiekvienas tavo finišas kitiems atrodo kaip startas — toks greitas esi.",
+      "Tavo kojos rašo poeziją ant asfalto, eilutė po eilutės, kilometrą po kilometro.",
+      "Tavo strategijos toks tikslus modelis, kad net Volstrytas imtųsi konspektų."
+    ];
+
+    function openCookie() {
+      const random = fortunes[Math.floor(Math.random() * fortunes.length)];
+      document.getElementById("fortune").innerText = random;
+
+      // Confetti effect
+      confetti({
+        particleCount: 150,
+        spread: 70,
+        origin: { y: 0.6 }
+      });
+    }
+  </script>
+</body>
+</html>
